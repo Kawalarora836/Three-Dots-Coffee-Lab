@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Three Dots Coffee Lab | Specialty Coffee in Toronto</title>
+    <title>Three Dots Coffee Lab | Specialty Coffee Toronto</title>
     <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- Google Fonts -->
@@ -44,359 +44,420 @@
         h1, h2, h3, h4, .font-heading {
             font-family: 'Outfit', sans-serif;
         }
+        .page-view {
+            display: none;
+        }
+        .page-view.active {
+            display: block;
+            animation: fadeIn 0.4s ease-in-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
     </style>
 </head>
-<body class="antialiased selection:bg-brand-accent selection:text-white">
+<body class="antialiased selection:bg-brand-accent selection:text-white flex flex-col min-h-screen">
 
     <!-- Header / Navigation -->
-    <header class="sticky top-0 z-50 bg-brand-bg/90 backdrop-blur-md border-b border-brand-border/60 transition-all">
+    <header class="sticky top-0 z-50 bg-brand-bg/95 backdrop-blur-md border-b border-brand-border/80 transition-all">
         <div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
-            <a href="#" class="flex items-center gap-2 group">
+            <a href="javascript:void(0)" onclick="navigateTo('home')" class="flex items-center gap-2 group">
                 <div class="flex gap-1 items-center">
                     <span class="w-2.5 h-2.5 rounded-full bg-brand-accent group-hover:scale-125 transition-transform"></span>
                     <span class="w-2.5 h-2.5 rounded-full bg-brand-accent group-hover:scale-125 transition-transform delay-75"></span>
                     <span class="w-2.5 h-2.5 rounded-full bg-brand-accent group-hover:scale-125 transition-transform delay-150"></span>
                 </div>
-                <span class="font-heading font-bold text-xl tracking-tight text-brand-text">THREE DOTS <span class="font-normal text-brand-muted text-sm uppercase tracking-widest ml-1">Lab</span></span>
+                <span class="font-heading font-bold text-xl tracking-tight text-brand-text">THREE DOTS <span class="font-normal text-brand-muted text-xs uppercase tracking-widest ml-1">Coffee Lab</span></span>
             </a>
 
-            <!-- Desktop Nav -->
-            <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-brand-text">
-                <a href="#about" class="hover:text-brand-accent transition-colors">About</a>
-                <a href="#features" class="hover:text-brand-accent transition-colors">Features</a>
-                <a href="#menu" class="hover:text-brand-accent transition-colors">Menu</a>
-                <a href="#location" class="hover:text-brand-accent transition-colors">Location & Hours</a>
+            <!-- Desktop Nav Pages -->
+            <nav class="hidden md:flex items-center gap-8 text-sm font-semibold text-brand-text">
+                <button onclick="navigateTo('home')" id="nav-home" class="nav-link text-brand-accent">Home</button>
+                <button onclick="navigateTo('menu')" id="nav-menu" class="nav-link hover:text-brand-accent transition-colors">Menu</button>
+                <button onclick="navigateTo('about')" id="nav-about" class="nav-link hover:text-brand-accent transition-colors">About & Lab</button>
+                <button onclick="navigateTo('gallery')" id="nav-gallery" class="nav-link hover:text-brand-accent transition-colors">Gallery</button>
+                <button onclick="navigateTo('contact')" id="nav-contact" class="nav-link hover:text-brand-accent transition-colors">Visit & Contact</button>
             </nav>
 
-            <a href="#location" class="hidden md:inline-flex items-center gap-2 bg-brand-text text-brand-bg px-5 py-2.5 rounded-full font-medium text-sm hover:bg-brand-accent transition-all duration-300 shadow-sm">
-                <span>Visit Us</span>
-                <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
-            </a>
+            <button onclick="navigateTo('contact')" class="hidden md:inline-flex items-center gap-2 bg-brand-text text-brand-bg px-5 py-2.5 rounded-full font-medium text-sm hover:bg-brand-accent transition-all duration-300 shadow-sm">
+                <span>Location</span>
+                <i data-lucide="map-pin" class="w-4 h-4"></i>
+            </button>
 
-            <!-- Mobile Menu Button -->
-            <button id="mobile-menu-btn" class="md:hidden text-brand-text p-2 focus:outline-none" aria-label="Toggle Navigation">
+            <!-- Mobile Menu Toggle -->
+            <button id="mobile-menu-btn" class="md:hidden text-brand-text p-2 focus:outline-none">
                 <i data-lucide="menu" class="w-6 h-6"></i>
             </button>
         </div>
 
         <!-- Mobile Nav Drawer -->
         <div id="mobile-menu" class="hidden md:hidden bg-brand-bg border-b border-brand-border px-6 py-4 flex flex-col gap-4 text-base font-medium">
-            <a href="#about" class="mobile-link py-1 hover:text-brand-accent">About</a>
-            <a href="#features" class="mobile-link py-1 hover:text-brand-accent">Features</a>
-            <a href="#menu" class="mobile-link py-1 hover:text-brand-accent">Menu</a>
-            <a href="#location" class="mobile-link py-1 hover:text-brand-accent">Location & Hours</a>
-            <a href="#location" class="mobile-link inline-flex items-center justify-center gap-2 bg-brand-text text-brand-bg py-3 rounded-xl font-medium">
-                Visit Us
-            </a>
+            <button onclick="navigateTo('home'); toggleMobileMenu()" class="text-left py-1 hover:text-brand-accent">Home</button>
+            <button onclick="navigateTo('menu'); toggleMobileMenu()" class="text-left py-1 hover:text-brand-accent">Menu</button>
+            <button onclick="navigateTo('about'); toggleMobileMenu()" class="text-left py-1 hover:text-brand-accent">About & Lab</button>
+            <button onclick="navigateTo('gallery'); toggleMobileMenu()" class="text-left py-1 hover:text-brand-accent">Gallery</button>
+            <button onclick="navigateTo('contact'); toggleMobileMenu()" class="text-left py-1 hover:text-brand-accent">Visit & Contact</button>
         </div>
     </header>
 
-    <!-- Hero Section -->
-    <section class="relative min-h-[85vh] flex items-center pt-8 pb-16 px-6">
-        <div class="max-w-7xl mx-auto w-full grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-            <div class="lg:col-span-7 space-y-8">
-                <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-brand-card border border-brand-border text-xs font-semibold uppercase tracking-wider text-brand-accent">
-                    <span class="w-2 h-2 rounded-full bg-brand-accent animate-pulse"></span>
-                    865 College St, Toronto
-                </div>
-                <h1 class="font-heading text-5xl sm:text-6xl lg:text-7xl font-bold leading-[1.08] tracking-tight text-brand-text">
-                    Precision in <br><span class="text-brand-accent underline decoration-brand-border underline-offset-8">Every Pour.</span>
-                </h1>
-                <p class="text-lg sm:text-xl text-brand-muted max-w-xl font-normal leading-relaxed">
-                    Toronto’s specialty coffee laboratory crafting artisanal brews, single-origin pour-overs, and fresh daily pastries in Little Italy.
-                </p>
-                <div class="flex flex-col sm:flex-row gap-4 pt-2">
-                    <a href="#menu" class="inline-flex items-center justify-center gap-2 bg-brand-accent text-white px-8 py-4 rounded-full font-semibold text-base hover:bg-brand-accentHover transition-all shadow-md shadow-brand-accent/20">
-                        Explore Our Menu
-                        <i data-lucide="coffee" class="w-5 h-5"></i>
-                    </a>
-                    <a href="https://maps.google.com/?q=865+College+St,+Toronto,+ON+M6H+1A1,+Canada" target="_blank" class="inline-flex items-center justify-center gap-2 bg-brand-card border border-brand-border text-brand-text px-8 py-4 rounded-full font-semibold text-base hover:bg-brand-border/50 transition-all">
-                        Find Us on Maps
-                        <i data-lucide="map-pin" class="w-5 h-5 text-brand-accent"></i>
-                    </a>
-                </div>
-                
-                <div class="pt-6 border-t border-brand-border/60 flex items-center gap-8 text-sm text-brand-muted">
-                    <div>
-                        <span class="block font-bold text-brand-text text-base">7:00 AM - 6:00 PM</span>
-                        <span>Open Daily</span>
-                    </div>
-                    <div class="h-8 w-px bg-brand-border"></div>
-                    <div>
-                        <span class="block font-bold text-brand-text text-base">Little Italy</span>
-                        <span>College & Dovercourt</span>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Hero Graphic/Image Frame -->
-            <div class="lg:col-span-5 relative">
-                <div class="relative rounded-3xl overflow-hidden shadow-2xl border-4 border-white aspect-[4/5] bg-brand-card">
-                    <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=1000&q=80" alt="Espresso extraction at Three Dots Coffee Lab" class="w-full h-full object-cover">
-                    <div class="absolute inset-0 bg-gradient-to-t from-brand-text/60 via-transparent to-transparent"></div>
-                    <div class="absolute bottom-6 left-6 right-6 text-white">
-                        <p class="text-xs font-semibold uppercase tracking-widest text-white/80">Batch #402</p>
-                        <p class="font-heading text-xl font-bold">Ethiopian Yirgacheffe Single-Origin</p>
-                        <p class="text-sm text-white/90">Notes of jasmine, bergamot & peach sweetness.</p>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- About Section -->
-    <section id="about" class="py-20 bg-brand-card/50 border-y border-brand-border">
-        <div class="max-w-5xl mx-auto px-6 text-center space-y-6">
-            <span class="text-brand-accent font-semibold text-sm tracking-widest uppercase">The Science of Exceptional Coffee</span>
-            <h2 class="font-heading text-3xl sm:text-4xl font-bold text-brand-text max-w-2xl mx-auto">
-                Where technical precision meets warm hospitality.
-            </h2>
-            <p class="text-brand-muted text-base sm:text-lg leading-relaxed max-w-3xl mx-auto">
-                At Three Dots Coffee Lab, coffee isn't just a morning routine—it's a continuous experiment in flavor, roast profiles, and precision extraction. Located in the heart of College Street, we bring together ethically sourced single-origin beans, meticulous brewing methods, and a calm, welcoming space for the community.
-            </p>
-        </div>
-    </section>
-
-    <!-- Highlights Grid -->
-    <section id="features" class="py-20 px-6">
-        <div class="max-w-7xl mx-auto">
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-                <!-- Card 1 -->
-                <div class="p-8 rounded-2xl bg-brand-card border border-brand-border/70 hover:border-brand-accent/50 transition-all duration-300">
-                    <div class="w-12 h-12 rounded-xl bg-brand-accent/10 flex items-center justify-center text-brand-accent mb-6">
-                        <i data-lucide="flask-conical" class="w-6 h-6"></i>
-                    </div>
-                    <h3 class="font-heading text-xl font-bold mb-3 text-brand-text">Single-Origin Lab</h3>
-                    <p class="text-brand-muted leading-relaxed text-sm">
-                        Rotational micro-lots roasted with precision. Every cup is brewed to custom temperature and extraction profiles.
-                    </p>
-                </div>
-                <!-- Card 2 -->
-                <div class="p-8 rounded-2xl bg-brand-card border border-brand-border/70 hover:border-brand-accent/50 transition-all duration-300">
-                    <div class="w-12 h-12 rounded-xl bg-brand-accent/10 flex items-center justify-center text-brand-accent mb-6">
-                        <i data-lucide="croissant" class="w-6 h-6"></i>
-                    </div>
-                    <h3 class="font-heading text-xl font-bold mb-3 text-brand-text">Artisanal Pastries</h3>
-                    <p class="text-brand-muted leading-relaxed text-sm">
-                        Baked fresh daily in partnership with top local Toronto bakeries. Includes GF and vegan options.
-                    </p>
-                </div>
-                <!-- Card 3 -->
-                <div class="p-8 rounded-2xl bg-brand-card border border-brand-border/70 hover:border-brand-accent/50 transition-all duration-300">
-                    <div class="w-12 h-12 rounded-xl bg-brand-accent/10 flex items-center justify-center text-brand-accent mb-6">
-                        <i data-lucide="wifi" class="w-6 h-6"></i>
-                    </div>
-                    <h3 class="font-heading text-xl font-bold mb-3 text-brand-text">Work & Connect Space</h3>
-                    <p class="text-brand-muted leading-relaxed text-sm">
-                        Flooded with natural sunlight, ample seating, ultra-fast Wi-Fi, and an atmosphere designed for deep focus or catch-ups.
-                    </p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Menu Section -->
-    <section id="menu" class="py-20 px-6 bg-brand-card/30 border-t border-brand-border">
-        <div class="max-w-5xl mx-auto">
-            <div class="text-center space-y-3 mb-12">
-                <span class="text-brand-accent font-semibold text-sm tracking-widest uppercase">Formulated For Taste</span>
-                <h2 class="font-heading text-3xl sm:text-4xl font-bold text-brand-text">The Menu Lab</h2>
-            </div>
-
-            <!-- Tab Buttons -->
-            <div class="flex justify-center gap-2 mb-10 flex-wrap">
-                <button onclick="switchTab('espresso')" id="tab-espresso" class="menu-tab px-6 py-2.5 rounded-full font-medium text-sm transition-all bg-brand-text text-white">Espresso & Milk</button>
-                <button onclick="switchTab('specialty')" id="tab-specialty" class="menu-tab px-6 py-2.5 rounded-full font-medium text-sm transition-all bg-brand-card text-brand-muted border border-brand-border hover:bg-brand-border/50">Specialty & Brews</button>
-                <button onclick="switchTab('eats')" id="tab-eats" class="menu-tab px-6 py-2.5 rounded-full font-medium text-sm transition-all bg-brand-card text-brand-muted border border-brand-border hover:bg-brand-border/50">Pastries & Eats</button>
-            </div>
-
-            <!-- Menu Content Containers -->
-            <div id="content-espresso" class="menu-content space-y-4">
-                <div class="p-6 rounded-xl bg-brand-bg border border-brand-border flex justify-between items-start gap-4">
-                    <div>
-                        <div class="flex items-center gap-2">
-                            <h4 class="font-heading font-bold text-lg text-brand-text">Three Dots Signature Latte</h4>
-                            <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-brand-accent/10 text-brand-accent uppercase">Popular</span>
+    <main class="flex-grow">
+        <!-- ========================================== -->
+        <!-- PAGE 1: HOME -->
+        <!-- ========================================== -->
+        <div id="page-home" class="page-view active">
+            <!-- Hero Section -->
+            <section class="relative min-h-[80vh] flex items-center pt-8 pb-16 px-6">
+                <div class="max-w-7xl mx-auto w-full grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                    <div class="lg:col-span-7 space-y-8">
+                        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-brand-card border border-brand-border text-xs font-semibold uppercase tracking-wider text-brand-accent">
+                            <span class="w-2 h-2 rounded-full bg-brand-accent animate-pulse"></span>
+                            865 College St, Toronto (Little Italy)
                         </div>
-                        <p class="text-brand-muted text-sm mt-1">Double espresso shot, steamed toasted oat milk, subtle vanilla bean sweep.</p>
-                    </div>
-                    <span class="font-heading font-bold text-brand-text text-lg">$6.50</span>
-                </div>
-                <div class="p-6 rounded-xl bg-brand-bg border border-brand-border flex justify-between items-start gap-4">
-                    <div>
-                        <h4 class="font-heading font-bold text-lg text-brand-text">Classic Cappuccino</h4>
-                        <p class="text-brand-muted text-sm mt-1">Equal parts espresso, steamed milk, and velvety micro-foam.</p>
-                    </div>
-                    <span class="font-heading font-bold text-brand-text text-lg">$5.25</span>
-                </div>
-                <div class="p-6 rounded-xl bg-brand-bg border border-brand-border flex justify-between items-start gap-4">
-                    <div>
-                        <h4 class="font-heading font-bold text-lg text-brand-text">Cortado / Flat White</h4>
-                        <p class="text-brand-muted text-sm mt-1">Precision 1:2 espresso-to-milk ratio highlight for origin flavor notes.</p>
-                    </div>
-                    <span class="font-heading font-bold text-brand-text text-lg">$5.00</span>
-                </div>
-            </div>
-
-            <div id="content-specialty" class="menu-content space-y-4 hidden">
-                <div class="p-6 rounded-xl bg-brand-bg border border-brand-border flex justify-between items-start gap-4">
-                    <div>
-                        <div class="flex items-center gap-2">
-                            <h4 class="font-heading font-bold text-lg text-brand-text">Pour-Over Lab Flight</h4>
-                            <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-brand-accent/10 text-brand-accent uppercase">House Special</span>
+                        <h1 class="font-heading text-5xl sm:text-6xl lg:text-7xl font-bold leading-[1.08] tracking-tight text-brand-text">
+                            Precision in <br><span class="text-brand-accent underline decoration-brand-border underline-offset-8">Every Pour.</span>
+                        </h1>
+                        <p class="text-lg sm:text-xl text-brand-muted max-w-xl font-normal leading-relaxed">
+                            Toronto’s specialty coffee laboratory crafting artisanal brews, single-origin pour-overs, and fresh daily pastries.
+                        </p>
+                        <div class="flex flex-col sm:flex-row gap-4 pt-2">
+                            <button onclick="navigateTo('menu')" class="inline-flex items-center justify-center gap-2 bg-brand-accent text-white px-8 py-4 rounded-full font-semibold text-base hover:bg-brand-accentHover transition-all shadow-md">
+                                View Full Menu
+                                <i data-lucide="coffee" class="w-5 h-5"></i>
+                            </button>
+                            <button onclick="navigateTo('contact')" class="inline-flex items-center justify-center gap-2 bg-brand-card border border-brand-border text-brand-text px-8 py-4 rounded-full font-semibold text-base hover:bg-brand-border/50 transition-all">
+                                Visit Our Cafe
+                                <i data-lucide="arrow-right" class="w-5 h-5 text-brand-accent"></i>
+                            </button>
                         </div>
-                        <p class="text-brand-muted text-sm mt-1">Side-by-side tasting flight of two contrasting single-origin pour-overs.</p>
                     </div>
-                    <span class="font-heading font-bold text-brand-text text-lg">$9.00</span>
-                </div>
-                <div class="p-6 rounded-xl bg-brand-bg border border-brand-border flex justify-between items-start gap-4">
-                    <div>
-                        <h4 class="font-heading font-bold text-lg text-brand-text">Ceremonial Matcha Tonic</h4>
-                        <p class="text-brand-muted text-sm mt-1">First-harvest Uji matcha whisked over chilled sparkling citrus water.</p>
-                    </div>
-                    <span class="font-heading font-bold text-brand-text text-lg">$6.25</span>
-                </div>
-            </div>
 
-            <div id="content-eats" class="menu-content space-y-4 hidden">
-                <div class="p-6 rounded-xl bg-brand-bg border border-brand-border flex justify-between items-start gap-4">
-                    <div>
-                        <div class="flex items-center gap-2">
-                            <h4 class="font-heading font-bold text-lg text-brand-text">Cardamom Almond Croissant</h4>
-                            <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-green-100 text-green-700 uppercase">Fresh Daily</span>
+                    <!-- Hero Image Banner -->
+                    <div class="lg:col-span-5">
+                        <div class="relative rounded-3xl overflow-hidden shadow-2xl border-4 border-white aspect-[4/5] bg-brand-card">
+                            <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=1000&q=80" alt="Espresso at Three Dots Coffee Lab" class="w-full h-full object-cover">
+                            <div class="absolute inset-0 bg-gradient-to-t from-brand-text/70 via-transparent to-transparent"></div>
+                            <div class="absolute bottom-6 left-6 right-6 text-white">
+                                <p class="text-xs font-semibold uppercase tracking-widest text-white/80">Batch #402</p>
+                                <p class="font-heading text-xl font-bold">Ethiopian Yirgacheffe Single-Origin</p>
+                                <p class="text-sm text-white/90">Notes of jasmine, bergamot & peach sweetness.</p>
+                            </div>
                         </div>
-                        <p class="text-brand-muted text-sm mt-1">Flaky butter croissant filled with spiced almond frangipane.</p>
                     </div>
-                    <span class="font-heading font-bold text-brand-text text-lg">$5.50</span>
                 </div>
-                <div class="p-6 rounded-xl bg-brand-bg border border-brand-border flex justify-between items-start gap-4">
-                    <div>
-                        <h4 class="font-heading font-bold text-lg text-brand-text">Avocado & Chili Lab Toast</h4>
-                        <p class="text-brand-muted text-sm mt-1">Sourdough, smashed avocado, chili crisp, radish, and micro-greens.</p>
+            </section>
+
+            <!-- Featured Photos Grid -->
+            <section class="py-16 px-6 bg-brand-card/40 border-y border-brand-border">
+                <div class="max-w-7xl mx-auto space-y-8">
+                    <div class="flex flex-col md:flex-row justify-between md:items-end gap-4">
+                        <div>
+                            <span class="text-brand-accent font-semibold text-xs tracking-widest uppercase">Inside The Lab</span>
+                            <h2 class="font-heading text-3xl font-bold text-brand-text">Crafted With Care</h2>
+                        </div>
+                        <button onclick="navigateTo('gallery')" class="inline-flex items-center gap-2 text-sm font-bold text-brand-accent hover:underline">
+                            View All Photos <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                        </button>
                     </div>
-                    <span class="font-heading font-bold text-brand-text text-lg">$11.50</span>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                        <div class="rounded-2xl overflow-hidden shadow-sm border border-brand-border group aspect-[4/3] bg-brand-card">
+                            <img src="https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?auto=format&fit=crop&w=800&q=80" alt="Pour over coffee" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        </div>
+                        <div class="rounded-2xl overflow-hidden shadow-sm border border-brand-border group aspect-[4/3] bg-brand-card">
+                            <img src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&w=800&q=80" alt="Cafe ambiance" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        </div>
+                        <div class="rounded-2xl overflow-hidden shadow-sm border border-brand-border group aspect-[4/3] bg-brand-card">
+                            <img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=800&q=80" alt="Artisanal Latte" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        </div>
+                    </div>
                 </div>
-            </div>
+            </section>
         </div>
-    </section>
 
-    <!-- Location & Hours Section -->
-    <section id="location" class="py-20 px-6">
-        <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-            <div class="lg:col-span-5 space-y-8">
-                <div>
-                    <span class="text-brand-accent font-semibold text-sm tracking-widest uppercase">Find Our Lab</span>
-                    <h2 class="font-heading text-3xl sm:text-4xl font-bold text-brand-text mt-2">Visit Us in Little Italy</h2>
+        <!-- ========================================== -->
+        <!-- PAGE 2: MENU -->
+        <!-- ========================================== -->
+        <div id="page-menu" class="page-view py-16 px-6">
+            <div class="max-w-5xl mx-auto space-y-12">
+                <div class="text-center space-y-4">
+                    <span class="text-brand-accent font-semibold text-xs tracking-widest uppercase">Page 2 — Formulated For Taste</span>
+                    <h1 class="font-heading text-4xl sm:text-5xl font-bold text-brand-text">The Coffee & Eats Menu</h1>
+                    <p class="text-brand-muted max-w-lg mx-auto text-base">All brews prepared with double-filtered reverse-osmosis water and locally roasted ethically-sourced beans.</p>
                 </div>
 
+                <!-- Category 1: Espresso & Signature -->
                 <div class="space-y-6">
-                    <div class="flex gap-4">
-                        <div class="w-10 h-10 rounded-lg bg-brand-card border border-brand-border flex items-center justify-center shrink-0 text-brand-accent">
-                            <i data-lucide="map-pin" class="w-5 h-5"></i>
+                    <div class="flex items-center gap-3 border-b border-brand-border pb-3">
+                        <i data-lucide="coffee" class="w-6 h-6 text-brand-accent"></i>
+                        <h2 class="font-heading text-2xl font-bold text-brand-text">Signature Drinks & Espresso</h2>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div class="p-6 rounded-2xl bg-brand-card border border-brand-border flex justify-between gap-4">
+                            <div>
+                                <h3 class="font-bold text-lg text-brand-text">Three Dots Signature Latte</h3>
+                                <p class="text-brand-muted text-sm mt-1">Double espresso shot, steamed toasted oat milk, subtle vanilla bean sweep.</p>
+                            </div>
+                            <span class="font-heading font-bold text-brand-accent text-lg">$6.50</span>
                         </div>
-                        <div>
-                            <h4 class="font-bold text-brand-text">Address</h4>
-                            <p class="text-brand-muted text-sm mt-1">865 College St, Toronto, ON M6H 1A1, Canada</p>
-                            <a href="https://maps.google.com/?q=865+College+St,+Toronto,+ON+M6H+1A1,+Canada" target="_blank" class="inline-flex items-center gap-1 text-xs font-bold text-brand-accent mt-2 hover:underline">Get Directions <i data-lucide="external-link" class="w-3 h-3"></i></a>
+                        <div class="p-6 rounded-2xl bg-brand-card border border-brand-border flex justify-between gap-4">
+                            <div>
+                                <h3 class="font-bold text-lg text-brand-text">Cardamom Rose Cappuccino</h3>
+                                <p class="text-brand-muted text-sm mt-1">House espresso infused with crushed green cardamom and organic rose water.</p>
+                            </div>
+                            <span class="font-heading font-bold text-brand-accent text-lg">$6.75</span>
+                        </div>
+                        <div class="p-6 rounded-2xl bg-brand-card border border-brand-border flex justify-between gap-4">
+                            <div>
+                                <h3 class="font-bold text-lg text-brand-text">Cortado / Flat White</h3>
+                                <p class="text-brand-muted text-sm mt-1">Precision 1:2 espresso-to-steamed-milk ratio for intense micro-foam richness.</p>
+                            </div>
+                            <span class="font-heading font-bold text-brand-accent text-lg">$5.25</span>
+                        </div>
+                        <div class="p-6 rounded-2xl bg-brand-card border border-brand-border flex justify-between gap-4">
+                            <div>
+                                <h3 class="font-bold text-lg text-brand-text">Spanish Iced Latte</h3>
+                                <p class="text-brand-muted text-sm mt-1">Espresso poured over ice, whole milk, and a delicate sweet condensed milk drizzle.</p>
+                            </div>
+                            <span class="font-heading font-bold text-brand-accent text-lg">$6.50</span>
                         </div>
                     </div>
+                </div>
 
-                    <div class="flex gap-4">
-                        <div class="w-10 h-10 rounded-lg bg-brand-card border border-brand-border flex items-center justify-center shrink-0 text-brand-accent">
-                            <i data-lucide="clock" class="w-5 h-5"></i>
+                <!-- Category 2: Pour Overs & Cold Brews -->
+                <div class="space-y-6 pt-6">
+                    <div class="flex items-center gap-3 border-b border-brand-border pb-3">
+                        <i data-lucide="flask-conical" class="w-6 h-6 text-brand-accent"></i>
+                        <h2 class="font-heading text-2xl font-bold text-brand-text">Pour-Over Lab & Cold Brew</h2>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div class="p-6 rounded-2xl bg-brand-card border border-brand-border flex justify-between gap-4">
+                            <div>
+                                <h3 class="font-bold text-lg text-brand-text">Single-Origin Flight</h3>
+                                <p class="text-brand-muted text-sm mt-1">Side-by-side pour-over flight featuring rotational micro-lots from Colombia and Ethiopia.</p>
+                            </div>
+                            <span class="font-heading font-bold text-brand-accent text-lg">$9.50</span>
                         </div>
-                        <div>
-                            <h4 class="font-bold text-brand-text">Hours of Operation</h4>
-                            <div class="text-brand-muted text-sm mt-1 space-y-0.5">
-                                <p><span class="font-medium text-brand-text">Monday – Friday:</span> 7:00 AM – 6:00 PM</p>
-                                <p><span class="font-medium text-brand-text">Saturday – Sunday:</span> 8:00 AM – 6:00 PM</p>
+                        <div class="p-6 rounded-2xl bg-brand-card border border-brand-border flex justify-between gap-4">
+                            <div>
+                                <h3 class="font-bold text-lg text-brand-text">24-Hour Nitro Cold Brew</h3>
+                                <p class="text-brand-muted text-sm mt-1">Slow-steeped cold brew steeped for 24 hours, infused with nitrogen for velvet texture.</p>
+                            </div>
+                            <span class="font-heading font-bold text-brand-accent text-lg">$6.00</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Category 3: Fresh Bakery -->
+                <div class="space-y-6 pt-6">
+                    <div class="flex items-center gap-3 border-b border-brand-border pb-3">
+                        <i data-lucide="croissant" class="w-6 h-6 text-brand-accent"></i>
+                        <h2 class="font-heading text-2xl font-bold text-brand-text">Fresh Daily Pastries</h2>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div class="p-6 rounded-2xl bg-brand-card border border-brand-border flex justify-between gap-4">
+                            <div>
+                                <h3 class="font-bold text-lg text-brand-text">Cardamom Almond Croissant</h3>
+                                <p class="text-brand-muted text-sm mt-1">Flaky butter croissant filled with house-made spiced almond frangipane.</p>
+                            </div>
+                            <span class="font-heading font-bold text-brand-accent text-lg">$5.50</span>
+                        </div>
+                        <div class="p-6 rounded-2xl bg-brand-card border border-brand-border flex justify-between gap-4">
+                            <div>
+                                <h3 class="font-bold text-lg text-brand-text">Avocado & Chili Crisp Sourdough</h3>
+                                <p class="text-brand-muted text-sm mt-1">Thick-cut sourdough toast, fresh avocado, scallion chili crisp, and sea salt flakes.</p>
+                            </div>
+                            <span class="font-heading font-bold text-brand-accent text-lg">$11.50</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ========================================== -->
+        <!-- PAGE 3: ABOUT & LAB -->
+        <!-- ========================================== -->
+        <div id="page-about" class="page-view py-16 px-6">
+            <div class="max-w-5xl mx-auto space-y-16">
+                <div class="text-center space-y-4">
+                    <span class="text-brand-accent font-semibold text-xs tracking-widest uppercase">Page 3 — Our Story</span>
+                    <h1 class="font-heading text-4xl sm:text-5xl font-bold text-brand-text">The Science of Coffee</h1>
+                    <p class="text-brand-muted max-w-xl mx-auto text-base">Located at 865 College St in Little Italy, Toronto. We treat every cup as an experiment in balance and quality.</p>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                    <div class="rounded-3xl overflow-hidden border-4 border-white shadow-xl aspect-square bg-brand-card">
+                        <img src="https://images.unsplash.com/photo-1442512595331-e89e73853f31?auto=format&fit=crop&w=900&q=80" alt="Coffee brewing science" class="w-full h-full object-cover">
+                    </div>
+                    <div class="space-y-6">
+                        <h2 class="font-heading text-3xl font-bold text-brand-text">Why "Three Dots"?</h2>
+                        <p class="text-brand-muted leading-relaxed">
+                            In typography, the three dots (an ellipsis) represent continuation—a thought that keeps evolving. At Three Dots Coffee Lab, it represents our belief that coffee is an endless journey of refinement.
+                        </p>
+                        <p class="text-brand-muted leading-relaxed">
+                            We carefully select coffee beans from sustainable small-holder farms across Colombia, Ethiopia, and Guatemala. From water mineral formulation to grind size adjustment every hour, we bring scientific rigour to your morning cup.
+                        </p>
+                        <div class="p-6 rounded-2xl bg-brand-card border border-brand-border flex items-center gap-4">
+                            <i data-lucide="award" class="w-8 h-8 text-brand-accent shrink-0"></i>
+                            <div>
+                                <h4 class="font-bold text-brand-text">100% Ethically Sourced</h4>
+                                <p class="text-xs text-brand-muted">Direct trade relationships ensuring farmers earn far above fair-trade prices.</p>
                             </div>
                         </div>
                     </div>
                 </div>
             </div>
+        </div>
 
-            <!-- Embedded Google Map -->
-            <div class="lg:col-span-7">
-                <div class="w-full h-[400px] rounded-3xl overflow-hidden border border-brand-border shadow-md">
-                    <iframe 
-                        title="Three Dots Coffee Lab Location" 
-                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2886.438202353139!2d-79.428211!3d43.654637!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x882b34f664a79dfd%3A0x8dd863b15d2a849d!2s865%20College%20St%2C%20Toronto%2C%20ON%20M6H%201A1%2C%20Canada!5e0!3m2!1sen!2sca!4v1710000000000!5m2!1sen!2sca" 
-                        width="100%" 
-                        height="100%" 
-                        style="border:0;" 
-                        allowfullscreen="" 
-                        loading="lazy" 
-                        referrerpolicy="no-referrer-when-downgrade">
-                    </iframe>
+        <!-- ========================================== -->
+        <!-- PAGE 4: PHOTO GALLERY -->
+        <!-- ========================================== -->
+        <div id="page-gallery" class="page-view py-16 px-6">
+            <div class="max-w-7xl mx-auto space-y-12">
+                <div class="text-center space-y-4">
+                    <span class="text-brand-accent font-semibold text-xs tracking-widest uppercase">Page 4 — Visual Tour</span>
+                    <h1 class="font-heading text-4xl sm:text-5xl font-bold text-brand-text">Cafe Gallery</h1>
+                    <p class="text-brand-muted max-w-md mx-auto text-base">A look inside our space, our roasts, and our daily moments on College Street.</p>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
+                    <div class="rounded-2xl overflow-hidden border border-brand-border shadow-sm aspect-square bg-brand-card">
+                        <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=800&q=80" alt="Espresso Machine" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500">
+                    </div>
+                    <div class="rounded-2xl overflow-hidden border border-brand-border shadow-sm aspect-square bg-brand-card">
+                        <img src="https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?auto=format&fit=crop&w=800&q=80" alt="Cafe Seating Area" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500">
+                    </div>
+                    <div class="rounded-2xl overflow-hidden border border-brand-border shadow-sm aspect-square bg-brand-card">
+                        <img src="https://images.unsplash.com/photo-1517256064527-09c73fc73e38?auto=format&fit=crop&w=800&q=80" alt="Latte Art" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500">
+                    </div>
+                    <div class="rounded-2xl overflow-hidden border border-brand-border shadow-sm aspect-square bg-brand-card">
+                        <img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=800&q=80" alt="Fresh Baked Croissants" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500">
+                    </div>
+                    <div class="rounded-2xl overflow-hidden border border-brand-border shadow-sm aspect-square bg-brand-card">
+                        <img src="https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?auto=format&fit=crop&w=800&q=80" alt="Chemex Pour Over" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500">
+                    </div>
+                    <div class="rounded-2xl overflow-hidden border border-brand-border shadow-sm aspect-square bg-brand-card">
+                        <img src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&w=800&q=80" alt="Cozy Workspace Corner" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500">
+                    </div>
                 </div>
             </div>
         </div>
-    </section>
+
+        <!-- ========================================== -->
+        <!-- PAGE 5: VISIT & CONTACT -->
+        <!-- ========================================== -->
+        <div id="page-contact" class="page-view py-16 px-6">
+            <div class="max-w-7xl mx-auto space-y-12">
+                <div class="text-center space-y-4">
+                    <span class="text-brand-accent font-semibold text-xs tracking-widest uppercase">Page 5 — Find Us</span>
+                    <h1 class="font-heading text-4xl sm:text-5xl font-bold text-brand-text">Location & Hours</h1>
+                    <p class="text-brand-muted max-w-md mx-auto text-base">We are located in Little Italy, Toronto, ON.</p>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                    <div class="lg:col-span-5 space-y-8">
+                        <div class="p-8 rounded-3xl bg-brand-card border border-brand-border space-y-6">
+                            <div class="flex gap-4 items-start">
+                                <div class="w-10 h-10 rounded-lg bg-brand-accent/10 flex items-center justify-center shrink-0 text-brand-accent">
+                                    <i data-lucide="map-pin" class="w-5 h-5"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-brand-text">Address</h4>
+                                    <p class="text-brand-muted text-sm mt-1">865 College St, Toronto, ON M6H 1A1, Canada</p>
+                                </div>
+                            </div>
+
+                            <div class="flex gap-4 items-start">
+                                <div class="w-10 h-10 rounded-lg bg-brand-accent/10 flex items-center justify-center shrink-0 text-brand-accent">
+                                    <i data-lucide="clock" class="w-5 h-5"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-brand-text">Opening Hours</h4>
+                                    <p class="text-brand-muted text-sm mt-1"><strong class="text-brand-text">Mon – Fri:</strong> 7:00 AM – 6:00 PM</p>
+                                    <p class="text-brand-muted text-sm mt-0.5"><strong class="text-brand-text">Sat – Sun:</strong> 8:00 AM – 6:00 PM</p>
+                                </div>
+                            </div>
+
+                            <div class="flex gap-4 items-start">
+                                <div class="w-10 h-10 rounded-lg bg-brand-accent/10 flex items-center justify-center shrink-0 text-brand-accent">
+                                    <i data-lucide="mail" class="w-5 h-5"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-brand-text">Contact Email</h4>
+                                    <p class="text-brand-muted text-sm mt-1">hello@threedotscoffee.ca</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Map Embed -->
+                    <div class="lg:col-span-7">
+                        <div class="w-full h-[450px] rounded-3xl overflow-hidden border border-brand-border shadow-md">
+                            <iframe 
+                                title="Three Dots Coffee Lab Google Map"
+                                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2886.438202353139!2d-79.428211!3d43.654637!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x882b34f664a79dfd%3A0x8dd863b15d2a849d!2s865%20College%20St%2C%20Toronto%2C%20ON%20M6H%201A1%2C%20Canada!5e0!3m2!1sen!2sca!4v1710000000000!5m2!1sen!2sca" 
+                                width="100%" 
+                                height="100%" 
+                                style="border:0;" 
+                                allowfullscreen="" 
+                                loading="lazy">
+                            </iframe>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
 
     <!-- Footer -->
-    <footer class="bg-brand-text text-brand-bg pt-16 pb-12 border-t border-brand-text">
-        <div class="max-w-7xl mx-auto px-6 grid grid-cols-1 md:grid-cols-12 gap-10 pb-12 border-b border-white/10">
-            <div class="md:col-span-6 space-y-4">
-                <div class="flex items-center gap-2">
-                    <div class="flex gap-1 items-center">
-                        <span class="w-2.5 h-2.5 rounded-full bg-brand-accent"></span>
-                        <span class="w-2.5 h-2.5 rounded-full bg-brand-accent"></span>
-                        <span class="w-2.5 h-2.5 rounded-full bg-brand-accent"></span>
-                    </div>
-                    <span class="font-heading font-bold text-xl tracking-tight text-white">THREE DOTS</span>
-                </div>
-                <p class="text-white/60 text-sm max-w-sm">
-                    Crafting coffee through observation, experimentation, and warmth in Toronto's Little Italy neighborhood.
-                </p>
+    <footer class="bg-brand-text text-brand-bg pt-12 pb-10 border-t border-brand-text mt-12">
+        <div class="max-w-7xl mx-auto px-6 flex flex-col md:flex-row justify-between items-center gap-6 text-sm text-white/60">
+            <div class="flex items-center gap-2">
+                <span class="w-2 h-2 rounded-full bg-brand-accent"></span>
+                <span class="w-2 h-2 rounded-full bg-brand-accent"></span>
+                <span class="w-2 h-2 rounded-full bg-brand-accent"></span>
+                <span class="font-heading font-bold text-white text-base ml-2">THREE DOTS COFFEE LAB</span>
             </div>
-            <div class="md:col-span-6 flex flex-col md:items-end justify-between gap-6">
-                <div class="flex gap-6 text-white/80">
-                    <a href="#" class="hover:text-brand-accent transition-colors"><i data-lucide="instagram" class="w-5 h-5"></i></a>
-                    <a href="#" class="hover:text-brand-accent transition-colors"><i data-lucide="facebook" class="w-5 h-5"></i></a>
-                    <a href="#" class="hover:text-brand-accent transition-colors"><i data-lucide="map-pin" class="w-5 h-5"></i></a>
-                </div>
-                <p class="text-xs text-white/40">© 2026 Three Dots Coffee Lab. All Rights Reserved.</p>
-            </div>
+            <p>865 College St, Toronto, ON M6H 1A1, Canada</p>
+            <p>© 2026 Three Dots Coffee Lab. All Rights Reserved.</p>
         </div>
     </footer>
 
-    <!-- Interactive Scripts -->
+    <!-- Router Script -->
     <script>
-        // Initialize Lucide Icons
         lucide.createIcons();
 
-        // Mobile Menu Toggle
-        const btn = document.getElementById('mobile-menu-btn');
-        const menu = document.getElementById('mobile-menu');
-        const links = document.querySelectorAll('.mobile-link');
-
-        btn.addEventListener('click', () => {
-            menu.classList.toggle('hidden');
-        });
-
-        links.forEach(link => {
-            link.addEventListener('click', () => {
-                menu.classList.add('hidden');
+        function navigateTo(pageId) {
+            // Hide all pages
+            document.querySelectorAll('.page-view').forEach(page => {
+                page.classList.remove('active');
             });
-        });
+            // Show requested page
+            const activePage = document.getElementById('page-' + pageId);
+            if (activePage) {
+                activePage.classList.add('active');
+            }
 
-        // Tab Switcher Functionality
-        function switchTab(tabName) {
-            // Hide all content
-            document.querySelectorAll('.menu-content').forEach(content => {
-                content.classList.add('hidden');
+            // Update active state in desktop header navigation
+            document.querySelectorAll('.nav-link').forEach(nav => {
+                nav.classList.remove('text-brand-accent');
+                nav.classList.add('hover:text-brand-accent');
             });
-            // Reset tab button styling
-            document.querySelectorAll('.menu-tab').forEach(tab => {
-                tab.className = "menu-tab px-6 py-2.5 rounded-full font-medium text-sm transition-all bg-brand-card text-brand-muted border border-brand-border hover:bg-brand-border/50";
-            });
+            const activeNav = document.getElementById('nav-' + pageId);
+            if (activeNav) {
+                activeNav.classList.add('text-brand-accent');
+            }
 
-            // Show active content
-            document.getElementById('content-' + tabName).classList.remove('hidden');
-            // Highlight active tab button
-            document.getElementById('tab-' + tabName).className = "menu-tab px-6 py-2.5 rounded-full font-medium text-sm transition-all bg-brand-text text-white";
+            // Scroll to top
+            window.scrollTo({ top: 0, behavior: 'smooth' });
         }
+
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+        }
+
+        document.getElementById('mobile-menu-btn').addEventListener('click', toggleMobileMenu);
     </script>
 </body>
 </html>
